@@ -1,4 +1,4 @@
-#include <capeling.garage-stats-menu/include/stats_api.hpp>
+#include <capeling.garage-stats-menu/stats_api.hpp>
 #include "JamManager.hpp"
 
 using namespace stats_api;

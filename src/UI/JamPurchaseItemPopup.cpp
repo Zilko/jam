@@ -80,7 +80,7 @@ bool JamPurchaseItemPopup::init() {
             itemName,
             GameToolbox::pointsToString(itemPrice)
         ),
-        "bigFont.fnt", 1.f, 577.77f, {0.5f, 1.f}, 35.f, false
+        "bigFont.fnt", 1.f, 577.77f, {0.5f, 1.f}, 35.f, false, 0
     );
     textArea->setScale(0.4f);
     textArea->setPosition(m_size / 2.f - ccp(0, 20));
