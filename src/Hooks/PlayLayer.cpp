@@ -85,23 +85,23 @@ void ProPlayLayer::modifyJamReward(int jam) {
 
     auto children = getChildrenExt<CCNode*>();
 
-    CCNode* newBestContainer = nullptr;
+    auto newBestContainer = this->getChildByID("new-best-node");
 
-    for (int i = children.size() - 1; i >= 0; i--) {
-        auto child = children[i];
+    // for (int i = children.size() - 1; i >= 0; i--) {
+    //     auto child = children[i];
 
-        if (
-            child != layer
-            && child->isVisible()
-            && child->getZOrder() == 100
-            && child->getID().empty()
-            && static_cast<int>(child->getPositionX()) == static_cast<int>(getContentWidth() / 2.f)
-            && child->getChildByType<CCLabelBMFont>(0)
-        ) {
-            newBestContainer = child;
-            break;
-        }
-    }
+    //     if (
+    //         child != layer
+    //         && child->isVisible()
+    //         && child->getZOrder() == 100
+    //         && child->getID().empty()
+    //         && static_cast<int>(child->getPositionX()) == static_cast<int>(getContentWidth() / 2.f)
+    //         && child->getChildByType<CCLabelBMFont>(0)
+    //     ) {
+    //         newBestContainer = child;
+    //         break;
+    //     }
+    // }
 
     if (!layer) {
         addRewardLayer();

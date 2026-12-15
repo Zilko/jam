@@ -1,3 +1,7 @@
+# v1.0.9
+
+* fixed +jam not appearing in new best
+
 # v1.0.8
 
 * port
