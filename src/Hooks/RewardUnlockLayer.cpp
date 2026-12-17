@@ -75,7 +75,7 @@ void ProRewardUnlockLayer::updateLookout(float) {
         f->m_foundRewardItem = true;
         f->m_doLookout = true;
 
-        if (currencyLayer) {
+        if (currencyLayer && !Loader::get()->isModLoaded("arcticwoof.currency-reward-api")) {
             currencyLayer->createObjectsFull(
                 CurrencySpriteType::Star, 
                 jm.m_currencyLayerJamAmount,

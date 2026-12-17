@@ -35,7 +35,7 @@ void ProMenuGameLayer::destroyPlayer() {
 
     jm.rewardJam(1);
 
-    if (f->m_rewardLayer) {
+    if (f->m_rewardLayer && !Loader::get()->isModLoaded("arcticwoof.currency-reward-api")) {
         f->m_rewardLayer->createObjectsFull(
             CurrencySpriteType::Star, 
             1,
@@ -49,27 +49,29 @@ void ProMenuGameLayer::destroyPlayer() {
         return;
     }
 
-    jm.m_currencyLayerShouldRewardJam = true;
-	jm.m_currencyLayerJamAmount = 1;
+    if (!Loader::get()->isModLoaded("arcticwoof.currency-reward-api")) {
+        jm.m_currencyLayerShouldRewardJam = true;
+        jm.m_currencyLayerJamAmount = 1;
 
-    f->m_rewardLayer = CurrencyRewardLayer::create(
-		0,
-		0,
-		0,
-		0,
-		CurrencySpriteType::Icon,
-		0,
-		CurrencySpriteType::Icon,
-		0,
-		pos,
-		CurrencyRewardType::Default,
-		0.f,
-		2.f
-	);
-	f->m_rewardLayer->setID("jam-reward-layer"_spr);
-	f->m_rewardLayer->m_delegate = f;
+        f->m_rewardLayer = CurrencyRewardLayer::create(
+            0,
+            0,
+            0,
+            0,
+            CurrencySpriteType::Icon,
+            0,
+            CurrencySpriteType::Icon,
+            0,
+            pos,
+            CurrencyRewardType::Default,
+            0.f,
+            2.f
+        );
+        f->m_rewardLayer->setID("jam-reward-layer"_spr);
+        f->m_rewardLayer->m_delegate = f;
 
-	MenuLayer::get()->addChild(f->m_rewardLayer, 100);
+        MenuLayer::get()->addChild(f->m_rewardLayer, 100);
 
-	jm.m_currencyLayerShouldRewardJam = false;
+        jm.m_currencyLayerShouldRewardJam = false;
+    }
 }

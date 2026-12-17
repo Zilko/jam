@@ -4,6 +4,10 @@
 #include "../Other/Utils.hpp"
 
 CurrencyRewardLayer* ProCurrencyRewardLayer::create(int orbs, int stars, int moons, int diamonds, CurrencySpriteType demonKey, int keyCount, CurrencySpriteType shardType, int shardsCount, CCPoint position, CurrencyRewardType rewardType, float yOffset, float time) {
+    if (Loader::get()->isModLoaded("arcticwoof.currency-reward-api")) {
+        return CurrencyRewardLayer::create(orbs, stars, moons, diamonds, demonKey, keyCount, shardType, shardsCount, position, rewardType, yOffset, time);
+    }
+
     auto& jm = JamManager::get();
     auto isStars = false;
 

@@ -6,7 +6,7 @@
 void ProChallengesPage::claimItem(ChallengeNode* p0, GJChallengeItem* p1, CCPoint p2) {
     auto& jm = JamManager::get();
 
-    if (jm.m_challengesPageShouldRewardJam) {
+    if (jm.m_challengesPageShouldRewardJam && !Loader::get()->isModLoaded("arcticwoof.currency-reward-api")) {
         m_currencyRewardLayer->createObjectsFull(
             CurrencySpriteType::Star, 
             jm.m_challengesPageJamAmount,

@@ -1,3 +1,7 @@
+# v1.0.10
+
+* Removed a feature if you have currency reward api installed
+
 # v1.0.9
 
 * fixed +jam not appearing in new best

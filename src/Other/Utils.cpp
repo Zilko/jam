@@ -16,6 +16,10 @@ int Utils::getRandomInt(int min, int max) {
 }
 
 void Utils::modifyRewardLayer(CurrencyRewardLayer* rewardLayer, CurrencySpriteType spriteType) {
+    if (Loader::get()->isModLoaded("arcticwoof.currency-reward-api")) {
+        return;
+    }
+    
     class FakeSpriteBatchNode : public CCSpriteBatchNode {
 
     public:

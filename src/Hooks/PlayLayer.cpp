@@ -40,6 +40,10 @@ CCPoint ProPlayLayer::getPlayerScreenPos() {
 }
 
 void ProPlayLayer::addRewardLayer() {
+    if (Loader::get()->isModLoaded("arcticwoof.currency-reward-api")) {
+        return;
+    }
+    
     auto rewardLayer = CurrencyRewardLayer::create(
         0,
         0,

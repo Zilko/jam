@@ -30,6 +30,10 @@ void runContainerAction(CCNode* container, CCNode* lbl, CCNode* icon, float dela
 }
 
 void ProEndLevelLayer::addRewardLayer() {
+	if (Loader::get()->isModLoaded("arcticwoof.currency-reward-api")) {
+        return;
+    }
+
 	auto& jm = JamManager::get();
 	auto f = m_fields.self();
 
